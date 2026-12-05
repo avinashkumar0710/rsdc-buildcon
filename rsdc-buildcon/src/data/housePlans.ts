@@ -1,0 +1,433 @@
+export type PlotFacing = "East" | "West" | "North" | "South";
+
+export interface HousePlan {
+  slug: string;
+  code: string;
+  title: string;
+  widthFt: number;
+  depthFt: number;
+  plotAreaSqft: number;
+  builtUpSqft: number;
+  facing: PlotFacing;
+  floors: "G" | "G+1" | "G+2";
+  bhk: number;
+  bathrooms: number;
+  parking: string;
+  vastuCompliant: boolean;
+  estimatedDesignFee: number;
+  estimatedBuildRange: string;
+  image: string;
+  summary: string;
+  highlights: string[];
+  rooms: {
+    floor: string;
+    items: string[];
+  }[];
+}
+
+export const housePlans: HousePlan[] = [
+  {
+    slug: "e-01-20x40-east-facing-3bhk-duplex",
+    code: "E-01",
+    title: "20' × 40' East-Facing Compact 3 BHK Duplex",
+    widthFt: 20,
+    depthFt: 40,
+    plotAreaSqft: 800,
+    builtUpSqft: 1450,
+    facing: "East",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 3,
+    parking: "1 Car + 2 Bikes",
+    vastuCompliant: true,
+    estimatedDesignFee: 2900,
+    estimatedBuildRange: "₹20L – ₹25L",
+    image: "/images/proposed-3d-duplex.jpg",
+    summary:
+      "Smart urban duplex maximizing natural morning sunlight with South-East Agni kitchen, covered car porch, and double-height staircase lightwell.",
+    highlights: [
+      "100% Vastu-compliant South-East kitchen & North-East puja zone",
+      "Dedicated front car porch with integrated shoe/utility bay",
+      "Cross-ventilated master suite with front sit-out balcony",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Car Porch (9'×15')", "Living Hall (11'×16')", "SE Kitchen (8'×10')", "Parents Bedroom (10'×12')", "Common Bath & Rear OTS"] },
+      { floor: "First Floor", items: ["Family Lounge (10'×11')", "Master Bedroom + Bath (12'×13')", "Kids Bedroom + Bath (10'×12')", "Front Balcony (10'×4'6\")"] },
+    ],
+  },
+  {
+    slug: "e-08-25x40-east-facing-3bhk-modern",
+    code: "E-08",
+    title: "25' × 40' East-Facing 3 BHK Modern Villa",
+    widthFt: 25,
+    depthFt: 40,
+    plotAreaSqft: 1000,
+    builtUpSqft: 1750,
+    facing: "East",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 3,
+    parking: "1 SUV + 2 Bikes",
+    vastuCompliant: true,
+    estimatedDesignFee: 3500,
+    estimatedBuildRange: "₹24.5L – ₹30L",
+    image: "/images/hero-villa.jpg",
+    summary:
+      "Our most requested 1,000 sq.ft. plot layout across Bhilai & Raipur—featuring an open living-dining expanse, puja alcove, and spacious upper terrace.",
+    highlights: [
+      "Spacious 14'×18' living-dining hall with North-East mandir",
+      "Internal U-shaped staircase with skylight ventilation",
+      "Front & rear setback ducts for zero dark corners",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["SUV Porch (11'×16')", "Living & Dining (14'×18')", "Modular Kitchen + Wash Area", "Guest Bedroom (11'×12')", "Attached & Common Toilets"] },
+      { floor: "First Floor", items: ["Upper Lounge (11'×13')", "Master Suite + Walk-in Wardrobe", "Bedroom 3 + Attached Bath", "Wide Front Terrace Balcony"] },
+    ],
+  },
+  {
+    slug: "e-14-30x40-east-facing-4bhk-duplex",
+    code: "E-14",
+    title: "30' × 40' East-Facing 4 BHK Family Duplex",
+    widthFt: 30,
+    depthFt: 40,
+    plotAreaSqft: 1200,
+    builtUpSqft: 2150,
+    facing: "East",
+    floors: "G+1",
+    bhk: 4,
+    bathrooms: 4,
+    parking: "2 Cars",
+    vastuCompliant: true,
+    estimatedDesignFee: 4300,
+    estimatedBuildRange: "₹30L – ₹36.5L",
+    image: "/images/proposed-3d-duplex.jpg",
+    summary:
+      "Balanced 1,200 sq.ft. joint-family duplex featuring twin car parking, dedicated ground-floor parents suite, and a breezy pergola balcony.",
+    highlights: [
+      "Ground-floor senior-friendly bedroom with attached bathroom",
+      "Separate formal drawing room and informal family dining",
+      "East-facing sit-out verandah with wood louver privacy screen",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Twin Parking (13'×18')", "Drawing Room (13'×14')", "Dining + Open Kitchen", "Ground Bedroom (12'×13')", "Puja Room & Utility Yard"] },
+      { floor: "First Floor", items: ["Master Bedroom + Dress (13'×15')", "2 Kids/Guest Bedrooms with Baths", "Study Nook", "Pergola Terrace"] },
+    ],
+  },
+  {
+    slug: "e-24-30x50-east-facing-4bhk-luxury",
+    code: "E-24",
+    title: "30' × 50' East-Facing 4 BHK Luxury Residence",
+    widthFt: 30,
+    depthFt: 50,
+    plotAreaSqft: 1500,
+    builtUpSqft: 2650,
+    facing: "East",
+    floors: "G+1",
+    bhk: 4,
+    bathrooms: 5,
+    parking: "2 Cars + Lawn",
+    vastuCompliant: true,
+    estimatedDesignFee: 5300,
+    estimatedBuildRange: "₹37L – ₹45L",
+    image: "/images/hero-villa.jpg",
+    summary:
+      "Signature 1,500 sq.ft. contemporary bungalow with front garden strip, double-height foyer, home office, and sunlit courtyard dining.",
+    highlights: [
+      "Double-height entrance foyer & landscaped front setback",
+      "Dedicated home office / study near entrance",
+      "South-West Master Suite with balcony overlooking front lawn",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Double Car Porch + Lawn", "Foyer & Drawing Room (14'×16')", "Dining + Modular Kitchen + Store", "Ground Bedroom + Home Office", "Powder Room & Utility"] },
+      { floor: "First Floor", items: ["Family Living + Balcony", "Master Suite + Walk-in Closet", "2 Large Bedrooms with Attached Baths", "Open Terrace Lounge"] },
+    ],
+  },
+  {
+    slug: "e-36-40x60-east-facing-5bhk-bungalow",
+    code: "E-36",
+    title: "40' × 60' East-Facing 5 BHK Estate Bungalow",
+    widthFt: 40,
+    depthFt: 60,
+    plotAreaSqft: 2400,
+    builtUpSqft: 3800,
+    facing: "East",
+    floors: "G+1",
+    bhk: 5,
+    bathrooms: 6,
+    parking: "3 Cars + Garden",
+    vastuCompliant: true,
+    estimatedDesignFee: 7600,
+    estimatedBuildRange: "₹54L – ₹65L",
+    image: "/images/hero-villa.jpg",
+    summary:
+      "Expansive estate residence designed for larger colony plots—with perimeter setbacks on all four sides, home theater lounge, and servant quarter.",
+    highlights: [
+      "4-side open ventilation & perimeter landscaped walkway",
+      "Dedicated home theater / entertainment lounge on first floor",
+      "Provision for 4-passenger residential elevator",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["3-Car Portico + Lawn", "Formal Living + Double-Height Dining", "Chef Kitchen + Wet Utility + Store", "2 Ground Suites", "Puja Pavilion & Lift Shaft"] },
+      { floor: "First Floor", items: ["Master Suite + Lounge Deck", "2 Bedrooms + Attached Baths", "Home Theater Room", "Cantilevered Sunset Terrace"] },
+    ],
+  },
+  {
+    slug: "w-04-20x50-west-facing-3bhk-duplex",
+    code: "W-04",
+    title: "20' × 50' West-Facing 3 BHK Linear Duplex",
+    widthFt: 20,
+    depthFt: 50,
+    plotAreaSqft: 1000,
+    builtUpSqft: 1800,
+    facing: "West",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 3,
+    parking: "1 Car + Porch",
+    vastuCompliant: true,
+    estimatedDesignFee: 3600,
+    estimatedBuildRange: "₹25L – ₹31L",
+    image: "/images/actual-completed-duplex.jpg",
+    summary:
+      "Cleverly shaded West-facing facade with vertical louvers to reduce afternoon heat gain while keeping interiors bright via a central courtyard shaft.",
+    highlights: [
+      "Heat-buffered West facade with architectural wood/concrete fins",
+      "Central OTS lightwell brightening dining and staircase",
+      "Vastu-balanced North-West entry & South-East rear kitchen",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Covered Car Porch", "Living Room (12'×15')", "Central Dining & OTS", "SE Rear Kitchen", "1 Ground Bedroom + Bath"] },
+      { floor: "First Floor", items: ["2 Bedrooms with Attached Baths", "Upper Family Sitting", "Shaded West Balcony", "Rear Utility Terrace"] },
+    ],
+  },
+  {
+    slug: "w-11-30x40-west-facing-3bhk-corner",
+    code: "W-11",
+    title: "30' × 40' West-Facing 3 BHK + Office Duplex",
+    widthFt: 30,
+    depthFt: 40,
+    plotAreaSqft: 1200,
+    builtUpSqft: 2100,
+    facing: "West",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 4,
+    parking: "2 Cars",
+    vastuCompliant: true,
+    estimatedDesignFee: 4200,
+    estimatedBuildRange: "₹29.5L – ₹36L",
+    image: "/images/actual-completed-duplex.jpg",
+    summary:
+      "Ideal for business owners or doctors—separating a front consultation studio/office from private family living spaces.",
+    highlights: [
+      "Independent front entry to ground-floor office/clinic",
+      "Deep recessed balconies protecting living spaces from harsh western sun",
+      "Clean geometric facade with dark slate accent column",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Double Car Parking", "Private Office / Studio", "Living + Dining + SE Kitchen", "Parents Bedroom + Bath"] },
+      { floor: "First Floor", items: ["Master Bedroom + Dress", "Kids Bedroom + Bath", "Family Lounge + Puja", "Wrap-Around Glass Balcony"] },
+    ],
+  },
+  {
+    slug: "w-19-25x50-west-facing-4bhk-triplex",
+    code: "W-19",
+    title: "25' × 50' West-Facing 4 BHK Rental-Ready G+2",
+    widthFt: 25,
+    depthFt: 50,
+    plotAreaSqft: 1250,
+    builtUpSqft: 2950,
+    facing: "West",
+    floors: "G+2",
+    bhk: 4,
+    bathrooms: 5,
+    parking: "Stilt / 2 Cars",
+    vastuCompliant: true,
+    estimatedDesignFee: 5900,
+    estimatedBuildRange: "₹41L – ₹50L",
+    image: "/images/proposed-3d-duplex.jpg",
+    summary:
+      "High-yield G+2 plan with an independent 2 BHK rental unit on the ground floor and a private 4 BHK owner duplex across floors 1 & 2.",
+    highlights: [
+      "External staircase lobby enabling zero disturbance between owner & tenant",
+      "Full 2 BHK rental unit on ground floor for passive income",
+      "Expansive top-floor terrace garden lounge",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["2-Car Parking", "Independent 2 BHK Rental Unit (Hall, Kitchen, 2 Beds, 2 Baths)"] },
+      { floor: "First & Second Floor", items: ["Owner's 4 BHK Duplex", "Double-Height Living", "Modular Kitchen + Puja", "Terrace Sit-Out"] },
+    ],
+  },
+  {
+    slug: "n-03-25x45-north-facing-3bhk-vastu",
+    code: "N-03",
+    title: "25' × 45' North-Facing 3 BHK Vastu Home",
+    widthFt: 25,
+    depthFt: 45,
+    plotAreaSqft: 1125,
+    builtUpSqft: 1950,
+    facing: "North",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 3,
+    parking: "1 Car + Garden",
+    vastuCompliant: true,
+    estimatedDesignFee: 3900,
+    estimatedBuildRange: "₹27.5L – ₹33L",
+    image: "/images/proposed-3d-duplex.jpg",
+    summary:
+      "Bright, glare-free North-facing residence leveraging diffused northern daylight across large front glass windows.",
+    highlights: [
+      "Auspicious North-East entrance & puja pavilion",
+      "Floor-to-ceiling North living room glazing with zero heat glare",
+      "South-West master bedroom positioned strictly per Vastu",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Car Porch + Sit-out", "North Living Room", "Dining + SE Kitchen", "1 Bedroom + Attached Bath"] },
+      { floor: "First Floor", items: ["SW Master Suite + Balcony", "Kids Room + Bath", "Study Lounge", "Front Glass Balcony"] },
+    ],
+  },
+  {
+    slug: "n-12-30x50-north-facing-4bhk-villa",
+    code: "N-12",
+    title: "30' × 50' North-Facing 4 BHK Modern Villa",
+    widthFt: 30,
+    depthFt: 50,
+    plotAreaSqft: 1500,
+    builtUpSqft: 2700,
+    facing: "North",
+    floors: "G+1",
+    bhk: 4,
+    bathrooms: 4,
+    parking: "2 Cars",
+    vastuCompliant: true,
+    estimatedDesignFee: 5400,
+    estimatedBuildRange: "₹38L – ₹46L",
+    image: "/images/hero-villa.jpg",
+    summary:
+      "Refined contemporary North-facing villa pairing warm stone textures, deep roof overhangs, and an open kitchen-dining heart.",
+    highlights: [
+      "Wide 30' frontage with grand double-height entry portico",
+      "Walk-in pantry and rear wash utility off the kitchen",
+      "Upper family lounge opening onto a covered deck",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Twin Car Portico", "Formal Living + Dining", "Open Kitchen + Store", "Ground Guest Suite", "North-East Puja Room"] },
+      { floor: "First Floor", items: ["Master Suite + Walk-in Closet", "2 Bedrooms + Attached Baths", "Family Den + Balcony Deck"] },
+    ],
+  },
+  {
+    slug: "n-21-20x40-north-facing-2bhk-single",
+    code: "N-21",
+    title: "20' × 40' North-Facing 2 BHK Budget Single Floor",
+    widthFt: 20,
+    depthFt: 40,
+    plotAreaSqft: 800,
+    builtUpSqft: 760,
+    facing: "North",
+    floors: "G",
+    bhk: 2,
+    bathrooms: 2,
+    parking: "1 Compact Car / Bike",
+    vastuCompliant: true,
+    estimatedDesignFee: 2000,
+    estimatedBuildRange: "₹11L – ₹13.5L",
+    image: "/images/actual-completed-duplex.jpg",
+    summary:
+      "Efficient single-story starter home engineered with G+1 future-expansion columns so you can easily add a first floor later.",
+    highlights: [
+      "Structurally designed for future G+1 expansion",
+      "Zero wasted corridor space — spacious 2 BHK under ₹13.5L",
+      "Front staircase placed for independent future rental access",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Parking Porch + Exterior Stair", "Living/Dining (10'×15')", "Kitchen (7'×9')", "2 Bedrooms (10'×11' each)", "2 Bathrooms"] },
+    ],
+  },
+  {
+    slug: "s-05-30x40-south-facing-3bhk-vastu",
+    code: "S-05",
+    title: "30' × 40' South-Facing 3 BHK Vastu-Corrected Duplex",
+    widthFt: 30,
+    depthFt: 40,
+    plotAreaSqft: 1200,
+    builtUpSqft: 2050,
+    facing: "South",
+    floors: "G+1",
+    bhk: 3,
+    bathrooms: 3,
+    parking: "2 Cars",
+    vastuCompliant: true,
+    estimatedDesignFee: 4100,
+    estimatedBuildRange: "₹28.5L – ₹35L",
+    image: "/images/actual-completed-duplex.jpg",
+    summary:
+      "Purpose-engineered for South-facing plots using strict Vastu pada placement (South-East entry zone), shaded verandahs, and open North setbacks.",
+    highlights: [
+      "Vastu-compliant 3rd/4th South-East pada main entry",
+      "Generous North & East side margins for positive airflow",
+      "Thermal-shielded South balcony reducing indoor heat by 4–5°C",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Double Car Porch", "Living Hall + Puja", "SE Kitchen + Dining", "Ground Bedroom + Bath"] },
+      { floor: "First Floor", items: ["SW Master Suite", "2nd Upper Bedroom + Bath", "Family Lounge", "Shaded Terrace"] },
+    ],
+  },
+  {
+    slug: "s-14-35x50-south-facing-4bhk-courtyard",
+    code: "S-14",
+    title: "35' × 50' South-Facing 4 BHK Courtyard Home",
+    widthFt: 35,
+    depthFt: 50,
+    plotAreaSqft: 1750,
+    builtUpSqft: 2900,
+    facing: "South",
+    floors: "G+1",
+    bhk: 4,
+    bathrooms: 5,
+    parking: "2 Cars + Lawn",
+    vastuCompliant: true,
+    estimatedDesignFee: 5800,
+    estimatedBuildRange: "₹40.5L – ₹49.5L",
+    image: "/images/farmhouse-render.jpg",
+    summary:
+      "Indoor-outdoor tropical residence centered around an internal green courtyard that naturally cools the home through Chhattisgarh summers.",
+    highlights: [
+      "Internal landscaped courtyard with skylight pergola",
+      "Cross-ventilated rooms wrapping around central green lung",
+      "Dedicated outdoor deck and spacious ground-floor elderly suite",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Porch & Garden", "Formal Living", "Central Courtyard & Dining", "Kitchen + Utility", "2 Ground Bedrooms"] },
+      { floor: "First Floor", items: ["Master Suite + Deck", "Bedroom 4 + Study", "Overlooking Courtyard Bridge"] },
+    ],
+  },
+  {
+    slug: "e-42-25x50-east-facing-3bhk-single",
+    code: "E-42",
+    title: "25' × 50' East-Facing 3 BHK Single-Story Residence",
+    widthFt: 25,
+    depthFt: 50,
+    plotAreaSqft: 1250,
+    builtUpSqft: 1150,
+    facing: "East",
+    floors: "G",
+    bhk: 3,
+    bathrooms: 2,
+    parking: "1 Car + Verandah",
+    vastuCompliant: true,
+    estimatedDesignFee: 2300,
+    estimatedBuildRange: "₹16L – ₹19.5L",
+    image: "/images/farmhouse-render.jpg",
+    summary:
+      "Barrier-free single-level 3 BHK designed for retirees and small families—with zero internal stairs, wide doorways, and a breezy front sit-out.",
+    highlights: [
+      "Senior-friendly zero-step single-floor layout",
+      "Full 3 BHK with generous 12'×18' living-dining hall",
+      "Ready foundation columns for future first-floor expansion",
+    ],
+    rooms: [
+      { floor: "Ground Floor", items: ["Car Porch & Front Verandah", "Living & Dining (12'×18')", "SE Kitchen + Store", "3 Bedrooms", "2 Bathrooms"] },
+    ],
+  },
+];
