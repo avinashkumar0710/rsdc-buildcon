@@ -4,7 +4,7 @@ import { CheckCircle2, ArrowRight, ShieldCheck, Building2, Compass, Star, Play }
 import { siteConfig, officeLocations } from "@/data/siteConfig";
 import { testimonials, youtubeTours } from "@/data/content";
 import { QuoteTriggerButton } from "@/components/QuoteHelpers";
-import { MaterialPartnerBadges } from "@/components/MaterialPartnerBadges";
+import { MaterialPartnerMarquee } from "@/components/MaterialPartnerMarquee";
 
 export const metadata: Metadata = {
   title: "About RSDC Buildcon — Architect Rohit Singh, Reviews & Studio Credentials",
@@ -213,7 +213,7 @@ export default function AboutPage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">
             Certified Material Brands Used Across Our Sites
           </p>
-          <MaterialPartnerBadges />
+          <MaterialPartnerMarquee />
         </div>
       </section>
     </div>

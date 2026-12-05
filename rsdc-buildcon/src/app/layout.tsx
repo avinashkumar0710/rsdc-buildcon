@@ -3,7 +3,7 @@ import "./globals.css";
 import { siteConfig } from "@/data/siteConfig";
 import { QuoteModalProvider } from "@/components/QuoteModalContext";
 import { Navbar } from "@/components/Navbar";
-import { Footer, MobileActionBar } from "@/components/Footer";
+import { Footer, MobileActionBar, WhatsAppFloatingButton } from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -81,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <MobileActionBar />
+          <WhatsAppFloatingButton />
         </QuoteModalProvider>
       </body>
     </html>

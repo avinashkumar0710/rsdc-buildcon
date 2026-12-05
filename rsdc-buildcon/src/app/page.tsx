@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -73,7 +72,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,59,0.98)_0%,rgba(13,23,59,0.94)_24%,rgba(13,23,59,0.62)_48%,rgba(13,23,59,0.12)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,14,34,0.10)_55%,rgba(8,14,34,0.72)_100%)]" />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8 lg:px-8">
           <div className="w-full max-w-[520px]">
             <div className="mb-7 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-brass">
               <span className="h-px w-8 bg-brass" />
@@ -124,7 +123,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. FOUR CORE SERVICES (ROUTES TO INDIVIDUAL PAGES) */}
+      {/* 2. CORE SERVICES */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -132,7 +131,7 @@ export default function HomePage() {
               What We Do
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-ink mt-1">
-              Explore Our Four Core Services
+              Explore Our Core Services
             </h2>
           </div>
           <Link
@@ -296,26 +295,43 @@ export default function HomePage() {
       {/* 5. STUDIO CREDIBILITY & REVIEWS PREVIEW + CTA */}
       <section className="bg-surface border-t border-line py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-line bg-canvas aspect-[4/3]">
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:h-full lg:grid-rows-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-canvas lg:aspect-auto">
                 <img
-                  src="/images/founder-portrait.jpg"
-                  alt="Rohit Singh, Principal Architect & Founder of RSDC Buildcon"
-                  className="h-full w-full object-cover"
+                  src="/images/projects/pawan-deshmukh.jpg"
+                  alt="Contemporary Villa - Risali, Bhilai"
+                  className="absolute inset-0 h-full w-full object-contain lg:object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-canvas lg:aspect-auto">
+                <img
+                  src="/images/projects/naveeta-dewangan.jpg"
+                  alt="Naveeta Dewangan Residence - Ganpati Vihar, Durg"
+                  className="absolute inset-0 h-full w-full object-contain lg:object-cover"
                 />
               </div>
             </div>
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-brass-dark">
-                Architect-Led Studio Since 2014
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-ink">
-                Led by {siteConfig.founder.name}, {siteConfig.founder.title}
-              </h2>
-              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-                {siteConfig.founder.bio}
-              </p>
+
+            <div className="space-y-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-canvas">
+                <img
+                  src="/images/founder-portrait.jpg"
+                  alt="Rohit Singh, Principal Architect & Founder of RSDC Buildcon"
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+              </div>
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-brass-dark">
+                  Architect-Led Studio Since 2014
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-ink">
+                  Led by {siteConfig.founder.name}, {siteConfig.founder.title}
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  {siteConfig.founder.bio}
+                </p>
+              </div>
               <ul className="space-y-2">
                 {siteConfig.founder.credentials.map((c) => (
                   <li key={c} className="flex items-center gap-2 text-sm font-medium text-ink">
@@ -324,37 +340,39 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                {featuredReviews.map((r) => (
-                  <div key={r.name} className="rounded-xl border border-line bg-canvas p-4 space-y-2">
-                    <div className="flex items-center gap-0.5 text-brass">
-                      {Array.from({ length: r.rating }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <p className="text-xs text-ink-secondary line-clamp-3">&ldquo;{r.quote}&rdquo;</p>
-                    <p className="text-xs font-bold text-ink">{r.name} · <span className="font-normal text-ink-muted">{r.location}</span></p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/about"
-                  className="rounded-xl border border-line-strong px-5 py-2.5 text-xs font-semibold text-ink hover:bg-canvas"
-                >
-                  About Studio &amp; Reviews →
-                </Link>
-                <Link
-                  href="/contact"
-                  className="rounded-xl bg-charcoal px-5 py-2.5 text-xs font-semibold text-white hover:bg-charcoal-light"
-                >
-                  Contact &amp; Office Locations
-                </Link>
-                <QuoteTriggerButton className="rounded-xl bg-brass px-5 py-2.5 text-xs font-semibold text-white hover:bg-brass-dark">
-                  Get Free Quote
-                </QuoteTriggerButton>
-              </div>
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {featuredReviews.map((r) => (
+              <div key={r.name} className="rounded-xl border border-line bg-canvas p-4 space-y-2">
+                <div className="flex items-center gap-0.5 text-brass">
+                  {Array.from({ length: r.rating }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-ink-secondary line-clamp-3">&ldquo;{r.quote}&rdquo;</p>
+                <p className="text-xs font-bold text-ink">{r.name} · <span className="font-normal text-ink-muted">{r.location}</span></p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/about"
+              className="rounded-xl border border-line-strong px-5 py-2.5 text-xs font-semibold text-ink hover:bg-canvas"
+            >
+              About Studio &amp; Reviews →
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-xl bg-charcoal px-5 py-2.5 text-xs font-semibold text-white hover:bg-charcoal-light"
+            >
+              Contact &amp; Office Locations
+            </Link>
+            <QuoteTriggerButton className="rounded-xl bg-brass px-5 py-2.5 text-xs font-semibold text-white hover:bg-brass-dark">
+              Get Free Quote
+            </QuoteTriggerButton>
           </div>
         </div>
       </section>

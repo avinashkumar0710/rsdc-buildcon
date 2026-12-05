@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, ArrowDown, Calculator } from "lucide-react";
-import { PackageComparisonMatrix } from "@/components/PackageComparisonMatrix";
+import {
+  ArrowDown,
+  ArrowRight,
+  Calculator,
+} from "lucide-react";
 import { ProcessTimeline } from "@/components/PortfolioGallery";
-import { MaterialPartnerBadges } from "@/components/MaterialPartnerBadges";
+import { MaterialPartnerMarquee } from "@/components/MaterialPartnerMarquee";
 import { constructionSteps } from "@/data/content";
 import { QuoteTriggerButton } from "@/components/QuoteHelpers";
 
@@ -16,12 +19,54 @@ export const metadata: Metadata = {
 };
 
 const qualityStandards = [
-  { name: "Architect-Led Planning", desc: "Coordinate architectural, structural, and services drawings with construction so the site team can build from an agreed plan." },
-  { name: "Brand-Specified Packages", desc: "Compare the stated material brands, finish allowances, and workmanship scope for Civil Work, Standard Turnkey, and Premium Turnkey." },
-  { name: "Engineer-Verified Concrete & Steel", desc: "Every footing, column, and slab reinforcement is checked against structural drawings prior to concrete pour." },
-  { name: "Crack & Dampness Prevention", desc: "Anti-termite soil treatment, DPC barrier, chicken mesh over all electrical/plumbing chases, and chemical waterproofing." },
-  { name: "Dedicated Site Supervision", desc: "Full-time site supervision plus weekly WhatsApp stage photo & video updates for busy families and NRIs." },
-  { name: "Fixed Milestone Billing", desc: "Stage-linked payments triggered only after each construction phase passes inspection—zero arbitrary lump sums." },
+  {
+    name: "Team of Professionals",
+    desc: "Architects, engineers, and site staff coordinate the plans, technical drawings, and construction work.",
+    image: "/images/why-choose/team-professionals.png",
+    imageAlt: "Professional portrait representing the RSDC Buildcon project team",
+  },
+  {
+    name: "Creative Designs",
+    desc: "Plans and 3D concepts are developed around your plot, lifestyle, and functional requirements.",
+    image: "/images/why-choose/creative-designs.png",
+    imageAlt: "Contemporary interior design concept",
+  },
+  {
+    name: "Best Quality Materials",
+    desc: "Established brands and material specifications are agreed before construction begins.",
+    image: "/images/why-choose/quality-materials.png",
+    imageAlt: "Construction material samples including bricks, cement, and reinforcement",
+  },
+  {
+    name: "On-Time Construction",
+    desc: "Stage-wise planning and progress updates help keep work aligned with agreed milestones.",
+    image: "/images/why-choose/on-time-construction.png",
+    imageAlt: "Homeowner receiving keys to a house",
+  },
+  {
+    name: "Budget-Friendly Plans",
+    desc: "Clear package specifications and milestone billing help align material and finish choices with your budget.",
+    image: "/images/why-choose/budget-friendly-plans.png",
+    imageAlt: "Illustration about saving money for a home",
+  },
+  {
+    name: "Best Quality in Industry",
+    desc: "Structural and finishing work is checked against approved drawings and agreed specifications.",
+    image: "/images/why-choose/best-quality.png",
+    imageAlt: "Premium quality emblem",
+  },
+  {
+    name: "Use of Latest Technology",
+    desc: "Digital drawings, 3D visualizations, and progress photos support coordination from design through construction.",
+    image: "/images/why-choose/latest-technology.png",
+    imageAlt: "Digital technology visualization for construction",
+  },
+  {
+    name: "User-Oriented Service",
+    desc: "Project decisions and updates are tailored to homeowner requirements, with regular communication throughout construction.",
+    image: "/images/why-choose/user-oriented-service.png",
+    imageAlt: "Family looking at their home",
+  },
 ];
 
 export default function ConstructionServicePage() {
@@ -75,27 +120,6 @@ export default function ConstructionServicePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-        {/* Packages */}
-        <div className="space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink">3 Distinct Construction Packages</h2>
-          <PackageComparisonMatrix compact />
-          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div className="space-y-1">
-              <h3 className="text-base font-bold text-ink">Need a project-specific estimate?</h3>
-              <p className="max-w-3xl text-sm leading-relaxed text-ink-secondary">
-                Final pricing depends on the approved plan, built-up area, site conditions, and selected finishes. Site-specific work and statutory fees may be outside package scope; we confirm inclusions and exclusions in the estimate before work begins.
-              </p>
-            </div>
-            <Link
-              href="/cost-calculator"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brass px-5 py-3 text-sm font-semibold text-white hover:bg-brass-dark"
-            >
-              <Calculator className="h-4 w-4" />
-              Estimate Your Cost
-            </Link>
-          </div>
-        </div>
-
         {/* 6-Phase Process */}
         <div className="space-y-6">
           <div>
@@ -106,70 +130,86 @@ export default function ConstructionServicePage() {
             </p>
           </div>
           <ProcessTimeline />
-          <div className="space-y-6" aria-label="Construction process photo flowchart">
-            {Array.from({ length: Math.ceil(constructionSteps.length / 3) }, (_, rowIndex) => {
-              const row = constructionSteps.slice(rowIndex * 3, rowIndex * 3 + 3);
-              const reversed = rowIndex % 2 === 1;
+          <div
+            className="relative isolate overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/10 p-4 sm:p-6 lg:p-8"
+            aria-label="Construction process photo flowchart"
+          >
+            <Image
+              src="/images/ongoing-rcc-site.jpg"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="100vw"
+              className="pointer-events-none absolute inset-0 scale-110 object-cover opacity-30 blur-xl"
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-canvas/65" />
+            <div className="relative z-10 space-y-6">
+              {Array.from({ length: Math.ceil(constructionSteps.length / 3) }, (_, rowIndex) => {
+                const row = constructionSteps.slice(rowIndex * 3, rowIndex * 3 + 3);
+                const reversed = rowIndex % 2 === 1;
 
-              return (
-                <div key={rowIndex}>
-                  <div className={`flex flex-col gap-4 lg:gap-10 lg:flex-row ${reversed ? "lg:flex-row-reverse" : ""}`}>
-                    {row.map((step, itemIndex) => {
-                      const stepNumber = rowIndex * 3 + itemIndex + 1;
-                      const hasNext = stepNumber < constructionSteps.length;
-                      const hasNextInRow = itemIndex < row.length - 1;
-                      const focusDelay = `${(stepNumber - 1) * 0.8}s`;
+                return (
+                  <div key={rowIndex}>
+                    <div className={`flex flex-col gap-0 lg:gap-10 lg:flex-row ${reversed ? "lg:flex-row-reverse" : ""}`}>
+                      {row.map((step, itemIndex) => {
+                        const stepNumber = rowIndex * 3 + itemIndex + 1;
+                        const hasNext = stepNumber < constructionSteps.length;
+                        const hasNextInRow = itemIndex < row.length - 1;
+                        const focusDelay = `${(stepNumber - 1) * 0.8}s`;
 
-                      return (
-                        <div key={step.title} className="relative lg:flex-1">
-                          <figure
-                            className="construction-flow-step relative overflow-hidden rounded-2xl border border-line bg-surface shadow-xs"
-                            style={{ animationDelay: focusDelay }}
-                          >
-                            <div className="relative aspect-video bg-charcoal">
-                              <Image
-                                src={step.image}
-                                alt={step.title}
-                                fill
-                                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                                className="construction-flow-image object-cover"
+                        return (
+                          <div key={step.title} className="relative lg:flex-1">
+                            <figure
+                              className="construction-flow-step relative overflow-hidden rounded-2xl border border-line bg-surface shadow-xs"
+                              style={{ animationDelay: focusDelay }}
+                            >
+                              <div className="relative aspect-video bg-charcoal">
+                                <Image
+                                  src={step.image}
+                                  alt={step.title}
+                                  fill
+                                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                  className="construction-flow-image object-cover"
+                                />
+                                <span aria-hidden="true" className="absolute inset-0 bg-charcoal/15" />
+                              </div>
+                              <figcaption className="min-h-16 p-4 text-center text-sm font-medium text-ink-secondary">
+                                <span className="font-bold text-brass-dark">
+                                  {String(stepNumber).padStart(2, "0")}.
+                                </span>{" "}
+                                {step.title}
+                              </figcaption>
+                              <span aria-hidden="true" className="construction-flow-focus" />
+                            </figure>
+                            {hasNextInRow && (
+                              <ArrowRight
+                                aria-hidden="true"
+                                className={`construction-flow-arrow absolute top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-brass-dark lg:block ${
+                                  reversed
+                                    ? "construction-flow-arrow-reverse right-full -rotate-180"
+                                    : "left-full"
+                                }`}
                               />
-                              <span aria-hidden="true" className="absolute inset-0 bg-charcoal/15" />
-                              <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brass text-sm font-bold text-white shadow">
-                                {String(stepNumber).padStart(2, "0")}
-                              </span>
-                            </div>
-                            <figcaption className="flex min-h-16 items-center justify-center p-4 text-center text-sm font-medium text-ink-secondary">
-                              {step.title}
-                            </figcaption>
-                            <span aria-hidden="true" className="construction-flow-focus" />
-                          </figure>
-                          {hasNextInRow && (
-                            <ArrowRight
-                              aria-hidden="true"
-                              className={`construction-flow-arrow absolute top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 text-brass lg:block ${
-                                reversed ? "left-[-2rem] rotate-180" : "right-[-2rem]"
-                              }`}
-                            />
-                          )}
-                          {hasNext && (
-                            <ArrowDown
-                              aria-hidden="true"
-                              className="construction-flow-arrow-down mx-auto mt-3 h-6 w-6 text-brass lg:hidden"
-                            />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                  {rowIndex < Math.ceil(constructionSteps.length / 3) - 1 && (
-                    <div className={`hidden w-1/3 justify-center py-2 lg:flex ${reversed ? "" : "ml-auto"}`}>
-                      <ArrowDown aria-hidden="true" className="construction-flow-arrow-down h-6 w-6 text-brass" />
+                            )}
+                            {hasNext && (
+                              <ArrowDown
+                                aria-hidden="true"
+                                className="construction-flow-arrow-down mx-auto block h-5 w-5 text-brass-dark lg:hidden"
+                              />
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                    {rowIndex < Math.ceil(constructionSteps.length / 3) - 1 && (
+                      <div className={`hidden h-8 w-1/3 justify-center lg:flex ${reversed ? "" : "ml-auto"}`}>
+                        <ArrowDown aria-hidden="true" className="construction-flow-arrow-down h-5 w-5 text-brass-dark" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -181,13 +221,25 @@ export default function ConstructionServicePage() {
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {qualityStandards.map((q) => (
-              <div key={q.name} className="rounded-2xl border border-line bg-surface p-6 space-y-2">
-                <h3 className="text-base font-bold text-ink flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-forest shrink-0" />
-                  <span>{q.name}</span>
-                </h3>
-                <p className="text-sm text-ink-secondary">{q.desc}</p>
-              </div>
+              <article
+                key={q.name}
+                className="grid grid-cols-[40%_1fr] overflow-hidden rounded-2xl border border-line bg-surface"
+              >
+                <div className="relative min-h-full overflow-hidden bg-brass">
+                  <Image
+                    src={q.image}
+                    alt={q.imageAlt}
+                    fill
+                    sizes="(min-width: 1280px) 155px, (min-width: 768px) 220px, 40vw"
+                    className="object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-charcoal/10" />
+                </div>
+                <div className="space-y-3 p-4 sm:p-5">
+                  <h3 className="text-base font-bold text-ink">{q.name}</h3>
+                  <p className="text-sm leading-relaxed text-ink-secondary">{q.desc}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -197,7 +249,7 @@ export default function ConstructionServicePage() {
           <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">
             Certified Material Brands Used Across All Sites
           </p>
-          <MaterialPartnerBadges variant="canvas" />
+          <MaterialPartnerMarquee variant="canvas" />
         </div>
       </section>
     </div>

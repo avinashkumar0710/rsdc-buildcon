@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Compass, Layers, BedDouble, Car, CheckCircle2, Search, ArrowRight } from "lucide-react";
 import { housePlans, PlotFacing } from "@/data/housePlans";
@@ -9,9 +10,11 @@ import { useQuoteModal } from "./QuoteModalContext";
 interface HousePlanCatalogProps {
   initialFacing?: string;
   limit?: number;
+  facingPlanImages: Record<PlotFacing, string[]>;
 }
 
-const FACINGS: ("All" | PlotFacing)[] = ["All", "East", "West", "North", "South"];
+const PLAN_FACINGS: PlotFacing[] = ["East", "West", "North", "South"];
+const FACINGS: ("All" | PlotFacing)[] = ["All", ...PLAN_FACINGS];
 const FLOOR_FILTERS = ["All", "G", "G+1", "G+2"] as const;
 const AREA_BANDS = [
   { id: "all", label: "All Plot Sizes" },
@@ -20,7 +23,7 @@ const AREA_BANDS = [
   { id: "above1500", label: "1,500+ sq.ft." },
 ] as const;
 
-export function HousePlanCatalog({ initialFacing, limit }: HousePlanCatalogProps) {
+export function HousePlanCatalog({ initialFacing, limit, facingPlanImages }: HousePlanCatalogProps) {
   const { openQuoteModal } = useQuoteModal();
 
   const normalizedInitial: "All" | PlotFacing =
@@ -49,6 +52,15 @@ export function HousePlanCatalog({ initialFacing, limit }: HousePlanCatalogProps
     });
     return limit ? res.slice(0, limit) : res;
   }, [facing, floorFilter, areaBand, query, limit]);
+
+  const facingImageGroups = useMemo(() => {
+    const directions: PlotFacing[] = facing === "All" ? PLAN_FACINGS : [facing];
+    return directions
+      .map((direction) => ({ direction, images: facingPlanImages[direction] }))
+      .filter((group) => group.images.length > 0);
+  }, [facing, facingPlanImages]);
+
+  const facingImageCount = facingImageGroups.reduce((total, group) => total + group.images.length, 0);
 
   return (
     <div className="space-y-6">
@@ -277,6 +289,74 @@ export function HousePlanCatalog({ initialFacing, limit }: HousePlanCatalogProps
           ))}
         </div>
       )}
+
+      <section className="mt-14 border-t border-line pt-10" aria-labelledby="facing-plan-images">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-brass-dark">
+              Additional Plan Drawings
+            </p>
+            <h2 id="facing-plan-images" className="font-display text-2xl font-bold text-ink">
+              Floor Plan Images by Facing
+            </h2>
+            <p className="max-w-2xl text-sm text-ink-secondary">
+              Browse the uploaded drawings by direction. The Facing filter above applies here; plot size and floor filters apply to the catalog cards.
+            </p>
+          </div>
+          <span className="text-sm font-semibold text-ink-muted">
+            {facingImageCount} drawings
+          </span>
+        </div>
+
+        {facingImageGroups.length === 0 ? (
+          <p className="mt-6 rounded-xl border border-line bg-surface p-6 text-sm text-ink-muted">
+            No floor plan images are available for this direction yet.
+          </p>
+        ) : (
+          <div className="mt-8 space-y-10">
+            {facingImageGroups.map(({ direction, images }) => (
+              <section key={direction} aria-labelledby={`facing-${direction.toLowerCase()}-images`}>
+                <div className="flex items-center justify-between border-b border-line pb-3">
+                  <h3
+                    id={`facing-${direction.toLowerCase()}-images`}
+                    className="text-lg font-bold text-ink"
+                  >
+                    {direction} Facing
+                  </h3>
+                  <span className="text-xs font-medium text-ink-muted">
+                    {images.length} drawings
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {images.map((image, index) => (
+                    <a
+                      key={image}
+                      href={image}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${direction}-facing floor plan drawing ${index + 1} in a new tab`}
+                      className="group overflow-hidden rounded-xl border border-line bg-surface"
+                    >
+                      <div className="relative aspect-[4/3] bg-white">
+                        <Image
+                          src={image}
+                          alt={`${direction}-facing floor plan drawing ${index + 1}`}
+                          fill
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <p className="border-t border-line px-3 py-2 text-xs font-medium text-ink-secondary">
+                        {direction} Facing · Drawing {String(index + 1).padStart(2, "0")}
+                      </p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

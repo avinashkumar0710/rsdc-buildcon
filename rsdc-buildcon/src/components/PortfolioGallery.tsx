@@ -9,11 +9,39 @@ import { processPhases, faqs } from "@/data/content";
 const CATEGORY_TABS: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All Projects" },
   { id: "residential", label: "Residential Design" },
-  { id: "completed-turnkey", label: "Completed Turnkey" },
+  { id: "completed-turnkey", label: "Completed Projects" },
   { id: "ongoing", label: "Ongoing Sites" },
   { id: "interior", label: "Interiors" },
   { id: "commercial", label: "Commercial" },
   { id: "farm-house", label: "Farm House" },
+];
+
+const RESIDENTIAL_DESIGN_SHOWCASE = [
+  {
+    title: "Contemporary Duplex Concept",
+    subtitle: "3D front elevation",
+    description:
+      "A modern two-storey home with clean lines, warm timber accents, and an open balcony.",
+    image: "/images/proposed-3d-duplex.jpg",
+    alt: "Architectural rendering of a contemporary two-storey duplex with timber accents and a balcony",
+  },
+  {
+    title: "Modern Villa at Dusk",
+    subtitle: "Residential architecture",
+    description:
+      "A layered facade with warm architectural lighting, generous glazing, and a landscaped driveway.",
+    image: "/images/hero-villa.jpg",
+    alt: "Modern two-storey villa with illuminated balconies and a landscaped driveway at dusk",
+  },
+  ...projects
+    .filter((project) => project.category === "completed-turnkey")
+    .map((project) => ({
+      title: project.title,
+      subtitle: project.location,
+      description: project.summary,
+      image: project.actualPhoto ?? project.proposedRender ?? project.image,
+      alt: `${project.title} in ${project.location}`,
+    })),
 ];
 
 export function PortfolioGallery({
@@ -39,6 +67,38 @@ export function PortfolioGallery({
     return limit ? filtered.slice(0, limit) : filtered;
   }, [activeTab, limit]);
 
+  const projectSections = useMemo(() => {
+    if (activeTab === "all" || activeTab === "residential") {
+      return [
+        {
+          title: "Completed Projects",
+          projects: items.filter((project) => project.category === "completed-turnkey"),
+        },
+        {
+          title: "Under Construction Projects",
+          projects: items.filter((project) => project.category === "ongoing"),
+        },
+        {
+          title: "Other Portfolio Projects",
+          projects: items.filter(
+            (project) =>
+              project.category !== "completed-turnkey" && project.category !== "ongoing",
+          ),
+        },
+      ].filter((section) => section.projects.length > 0);
+    }
+
+    if (activeTab === "completed-turnkey") {
+      return [{ title: "Completed Projects", projects: items }];
+    }
+
+    if (activeTab === "ongoing") {
+      return [{ title: "Under Construction Projects", projects: items }];
+    }
+
+    return [{ title: null, projects: items }];
+  }, [activeTab, items]);
+
   return (
     <div className="space-y-8">
       {/* Category Filter Strip */}
@@ -59,95 +119,156 @@ export function PortfolioGallery({
         ))}
       </div>
 
-      {/* Cards Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="group flex flex-col rounded-2xl border border-line bg-surface overflow-hidden shadow-xs hover:shadow-md transition-all"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
-              <img
-                src={project.image}
-                alt={`${project.title} in ${project.location}`}
-                className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-500"
-              />
-              <div className="absolute top-3 left-3 flex items-center gap-2">
-                <span
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs ${
-                    project.status === "Completed"
-                      ? "bg-forest/90"
-                      : project.status === "Ongoing"
-                      ? "bg-brass/95"
-                      : "bg-charcoal/85"
-                  }`}
-                >
-                  {project.categoryLabel}
-                </span>
-              </div>
-              {project.proposedRender && project.actualPhoto && (
-                <span className="absolute bottom-3 left-3 rounded-md bg-charcoal/85 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-white">
-                  3D vs. Actual Available
-                </span>
-              )}
+      {activeTab === "residential" && (
+        <section aria-labelledby="residential-designs-title" className="space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-brass-dark">
+              RSDC Buildcon · Residential
+            </p>
+            <h2
+              id="residential-designs-title"
+              className="font-display text-2xl font-bold text-ink sm:text-3xl"
+            >
+              Our Designs Gallery
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-secondary">
+              Browse contemporary house elevations, architectural concepts, and completed
+              homes from our residential portfolio.
+            </p>
+          </div>
+
+          <div className="columns-1 gap-5 sm:columns-2 xl:columns-3">
+            {RESIDENTIAL_DESIGN_SHOWCASE.map((design) => (
+              <figure
+                key={`${design.title}-${design.image}`}
+                className="group mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-surface shadow-xs transition-shadow hover:shadow-md"
+              >
+                <img
+                  src={design.image}
+                  alt={design.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <figcaption className="space-y-1 px-4 py-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-brass-dark">
+                    {design.subtitle}
+                  </p>
+                  <h3 className="text-sm font-bold text-ink">{design.title}</h3>
+                  <p className="text-xs leading-relaxed text-ink-secondary">
+                    {design.description}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+        </section>
+      )}
+
+      {projectSections.map((section) => (
+        <section key={section.title ?? "other-projects"} className="space-y-6">
+          {section.title && (
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+                {section.title}
+              </h2>
+              <span className="shrink-0 text-xs font-semibold text-ink-muted">
+                {section.projects.length}{" "}
+                {section.projects.length === 1 ? "project" : "projects"}
+              </span>
             </div>
+          )}
 
-            <div className="p-5 flex-1 flex flex-col">
-              <div className="flex items-center justify-between text-xs text-ink-muted mb-1">
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-brass" />
-                  {project.location}
-                </span>
-                {project.completionYear && (
-                  <span className="tabular-nums">{project.completionYear}</span>
-                )}
-              </div>
-
-              <h3 className="text-base font-bold text-ink group-hover:text-brass-dark transition-colors flex items-start justify-between gap-2">
-                <span>{project.title}</span>
-                <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-brass shrink-0 mt-0.5" />
-              </h3>
-
-              <p className="text-xs text-ink-secondary mt-2 line-clamp-2 flex-1">
-                {project.summary}
-              </p>
-
-              {/* Ongoing Live Stage Progress Bar */}
-              {project.status === "Ongoing" && project.ongoingStage && (
-                <div className="mt-4 rounded-xl bg-canvas border border-line p-3 space-y-2">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-brass-dark">
-                      Stage {project.ongoingStage}/5: {project.ongoingStageLabel}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {section.projects.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="group flex flex-col rounded-2xl border border-line bg-surface overflow-hidden shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-charcoal">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} in ${project.location}`}
+                    className="h-full w-full object-cover group-hover:scale-103 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 left-3 flex items-center gap-2">
+                    <span
+                      className={`rounded-md px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs ${
+                        project.status === "Completed"
+                          ? "bg-forest/90"
+                          : project.status === "Ongoing"
+                            ? "bg-brass/95"
+                            : "bg-charcoal/85"
+                      }`}
+                    >
+                      {project.categoryLabel}
                     </span>
-                    <span className="text-ink-muted">{project.expectedHandover}</span>
                   </div>
-                  <div className="grid grid-cols-5 gap-1">
-                    {ONGOING_STAGES.map((stageName, idx) => (
-                      <div
-                        key={stageName}
-                        title={stageName}
-                        className={`h-1.5 rounded-full ${
-                          idx < (project.ongoingStage || 0) ? "bg-brass" : "bg-line"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {(project.plotSize || project.builtUpArea) && (
-                <div className="mt-4 pt-3 border-t border-line flex items-center justify-between text-xs text-ink-muted tabular-nums">
-                  {project.plotSize && <span>{project.plotSize.split("(")[0].trim()}</span>}
-                  {project.builtUpArea && (
-                    <span className="font-semibold text-ink">{project.builtUpArea}</span>
+                  {project.proposedRender && project.actualPhoto && (
+                    <span className="absolute bottom-3 left-3 rounded-md bg-charcoal/85 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-white">
+                      3D vs. Actual Available
+                    </span>
                   )}
                 </div>
-              )}
-            </div>
-          </Link>
-        ))}
-      </div>
+
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between text-xs text-ink-muted mb-1">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5 text-brass" />
+                      {project.location}
+                    </span>
+                    {project.completionYear && (
+                      <span className="tabular-nums">{project.completionYear}</span>
+                    )}
+                  </div>
+
+                  <h3 className="text-base font-bold text-ink group-hover:text-brass-dark transition-colors flex items-start justify-between gap-2">
+                    <span>{project.title}</span>
+                    <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-brass shrink-0 mt-0.5" />
+                  </h3>
+
+                  <p className="text-xs text-ink-secondary mt-2 line-clamp-2 flex-1">
+                    {project.summary}
+                  </p>
+
+                  {project.status === "Ongoing" && project.ongoingStage && (
+                    <div className="mt-4 rounded-xl bg-canvas border border-line p-3 space-y-2">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-bold text-brass-dark">
+                          Stage {project.ongoingStage}/5: {project.ongoingStageLabel}
+                        </span>
+                        <span className="text-ink-muted">{project.expectedHandover}</span>
+                      </div>
+                      <div className="grid grid-cols-5 gap-1">
+                        {ONGOING_STAGES.map((stageName, idx) => (
+                          <div
+                            key={stageName}
+                            title={stageName}
+                            className={`h-1.5 rounded-full ${
+                              idx < (project.ongoingStage || 0) ? "bg-brass" : "bg-line"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {(project.plotSize || project.builtUpArea) && (
+                    <div className="mt-4 pt-3 border-t border-line flex items-center justify-between text-xs text-ink-muted tabular-nums">
+                      {project.plotSize && <span>{project.plotSize.split("(")[0].trim()}</span>}
+                      {project.builtUpArea && (
+                        <span className="font-semibold text-ink">{project.builtUpArea}</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

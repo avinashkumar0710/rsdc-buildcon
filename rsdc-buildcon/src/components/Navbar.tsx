@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { navLinks, siteConfig } from "@/data/siteConfig";
@@ -16,19 +17,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-18">
-        {/* Brand Monogram & Name */}
+        {/* Brand logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="RSDC Buildcon Home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-charcoal text-white font-display font-bold text-sm tracking-tight border border-charcoal group-hover:bg-brass transition-colors shrink-0">
-            RS
-          </span>
-          <div className="leading-tight whitespace-nowrap">
-            <span className="block font-display text-base font-bold text-ink tracking-tight">
-              RSDC Buildcon
-            </span>
-            <span className="block text-[11px] font-medium uppercase tracking-widest text-ink-muted">
-              Architecture · Turnkey
-            </span>
-          </div>
+          <Image
+            src="/images/rsdc-buildcon-logo.jpg"
+            alt=""
+            width={1181}
+            height={569}
+            sizes="100px"
+            className="h-10 w-auto max-w-[100px] shrink-0 object-contain"
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -106,7 +104,7 @@ export function Navbar() {
             type="button"
             onClick={() => openQuoteModal()}
             id="header-quote-btn"
-            className="rounded-xl bg-brass px-4 py-2.5 text-sm font-semibold text-white hover:bg-brass-dark transition-colors shadow-xs whitespace-nowrap"
+            className="quote-border-animated rounded-xl bg-brass px-4 py-2.5 text-sm font-semibold text-white hover:bg-brass-dark transition-colors shadow-xs whitespace-nowrap"
           >
             Get Free Quote
           </button>

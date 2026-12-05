@@ -1,6 +1,42 @@
 import type { Metadata } from "next";
+import { readdir } from "node:fs/promises";
+import path from "node:path";
 import { HousePlanCatalog } from "@/components/HousePlanCatalog";
 import { QuoteTriggerButton } from "@/components/QuoteHelpers";
+import type { PlotFacing } from "@/data/housePlans";
+
+const PLAN_IMAGE_FOLDERS: Record<PlotFacing, string> = {
+  East: "RSDC Buildcon - East Facing Plan",
+  West: "RSDC Buildcon - West Facing Plan",
+  North: "RSDC Buildcon - North Facing Plan",
+  South: "RSDC Buildcon - South Facing Plan",
+};
+
+const FACINGS: PlotFacing[] = ["East", "West", "North", "South"];
+
+async function getFacingPlanImages(): Promise<Record<PlotFacing, string[]>> {
+  const images: Record<PlotFacing, string[]> = {
+    East: [],
+    West: [],
+    North: [],
+    South: [],
+  };
+  const imageRoot = path.join(process.cwd(), "public", "images");
+
+  await Promise.all(
+    FACINGS.map(async (facing) => {
+      const folder = PLAN_IMAGE_FOLDERS[facing];
+      const entries = await readdir(path.join(imageRoot, folder), { withFileTypes: true });
+
+      images[facing] = entries
+        .filter((entry) => entry.isFile() && /\.(avif|gif|jpe?g|png|webp)$/i.test(entry.name))
+        .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }))
+        .map((entry) => `/images/${encodeURIComponent(folder)}/${encodeURIComponent(entry.name)}`);
+    }),
+  );
+
+  return images;
+}
 
 export const metadata: Metadata = {
   title: "Vastu House Plans Catalog (₹2/sqft) — Filter by Plot Size & Facing",
@@ -15,6 +51,7 @@ export default async function HousePlansPage({
   searchParams: Promise<{ facing?: string }>;
 }) {
   const params = await searchParams;
+  const facingPlanImages = await getFacingPlanImages();
 
   return (
     <div className="bg-canvas pb-20">
@@ -41,7 +78,7 @@ export default async function HousePlansPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <HousePlanCatalog initialFacing={params.facing} />
+        <HousePlanCatalog initialFacing={params.facing} facingPlanImages={facingPlanImages} />
       </section>
     </div>
   );

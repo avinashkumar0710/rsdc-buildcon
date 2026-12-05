@@ -59,7 +59,7 @@ export const projects: ProjectItem[] = [
     floors: "G+1 Duplex",
     packageTier: "Standard Turnkey (₹1,400/sqft)",
     duration: "10 Months",
-    image: "/images/projects/naveeta-dewangan.jpg",
+    image: "/images/projects/naveeta-dewangan-live.jpg",
     summary:
       "End-to-end architectural design and turnkey execution in Ganpati Vihar, Borsi. Delivered faithful to the approved 3D elevation with clean wood-slat accents, dark stone cladding, and transparent milestone billing.",
     highlights: [
@@ -88,7 +88,7 @@ export const projects: ProjectItem[] = [
     floors: "G+1 Duplex",
     packageTier: "Premium Turnkey (₹1,700/sqft)",
     duration: "11 Months",
-    image: "/images/projects/pawan-deshmukh.jpg",
+    image: "/images/projects/pawan-deshmukh-live.jpg",
     summary:
       "Premium turnkey duplex in Risali featuring warm architectural dusk lighting, teakwood main entrance, double-height foyer, and Italian-finish vitrified flooring.",
     highlights: [
@@ -116,9 +116,9 @@ export const projects: ProjectItem[] = [
     floors: "G+1 Villa",
     packageTier: "Premium Turnkey + Interiors",
     duration: "12 Months",
-    image: "/images/luxury-interior.jpg",
+    image: "/images/projects/golf-green-live.jpg",
     proposedRender: "/images/proposed-3d-duplex.jpg",
-    actualPhoto: "/images/actual-completed-duplex.jpg",
+    actualPhoto: "/images/projects/golf-green-live.jpg",
     summary:
       "Full architectural, turnkey construction, and bespoke interior execution in Golf Green, Raipur—blending warm oak paneling with expansive sunlit living spaces.",
     highlights: [
@@ -142,7 +142,7 @@ export const projects: ProjectItem[] = [
     floors: "G+1",
     packageTier: "Standard Turnkey (₹1,400/sqft)",
     duration: "9 Months",
-    image: "/images/projects/kanta-thakur.jpg",
+    image: "/images/projects/kanta-thakur-live.jpg",
     summary: "Modern residential project for Ms. Kanta Thakur in Kumhari.",
     highlights: [
       "Zero wasted space with generous 14'×18' living-dining hall",
@@ -165,7 +165,7 @@ export const projects: ProjectItem[] = [
     floors: "G+1",
     packageTier: "Standard Turnkey (₹1,400/sqft)",
     duration: "10 Months",
-    image: "/images/projects/prashant-poddar.jpg",
+    image: "/images/projects/prashant-poddar-live.jpg",
     summary: "A modern residential project for Mr. Prashant Poddar in Bhilai.",
     highlights: [
       "Complete municipal & township design approvals handled in-house",
@@ -182,7 +182,7 @@ export const projects: ProjectItem[] = [
     category: "completed-turnkey",
     categoryLabel: "Completed Turnkey",
     status: "Completed",
-    image: "/images/projects/sandeep.jpg",
+    image: "/images/projects/sandeep-live.jpg",
     summary: "Modern villa project for Mr. Sandeep in Risali, Bhilai.",
     highlights: [],
   },
@@ -195,7 +195,7 @@ export const projects: ProjectItem[] = [
     category: "completed-turnkey",
     categoryLabel: "Completed Turnkey",
     status: "Completed",
-    image: "/images/projects/abhisekh.jpg",
+    image: "/images/projects/abhisekh-live.jpg",
     summary: "Modern luxury residence project for Mr. Abhisekh Chhatoraj in Raipur.",
     highlights: [],
   },
@@ -208,7 +208,7 @@ export const projects: ProjectItem[] = [
     category: "completed-turnkey",
     categoryLabel: "Completed Turnkey",
     status: "Completed",
-    image: "/images/projects/g-malik.jpg",
+    image: "/images/projects/g-malik-live.jpg",
     summary: "Residential project for Mr. G. Malik in Puri.",
     highlights: [],
   },
@@ -228,7 +228,7 @@ export const projects: ProjectItem[] = [
     ongoingStage: 3,
     ongoingStageLabel: "Structure & First-Floor Slab",
     expectedHandover: "Q4 2026",
-    image: "/images/ongoing-rcc-site.jpg",
+    image: "/images/projects/ongoing-khapri-live.jpg",
     summary:
       "Active turnkey residential build in Khapri, Bhilai. Ground-floor brickwork completed and first-floor RCC slab reinforcement & formwork underway under daily engineer supervision.",
     highlights: [
@@ -253,7 +253,7 @@ export const projects: ProjectItem[] = [
     ongoingStage: 4,
     ongoingStageLabel: "MEP Conduit & Plastering",
     expectedHandover: "Q3 2026",
-    image: "/images/ongoing-rcc-site.jpg",
+    image: "/images/projects/ongoing-bhatagaon-live.jpg",
     summary:
       "Active premium turnkey build in Bhatagaon, Raipur. Concealed electrical/plumbing chasing with chicken mesh reinforcement and internal plastering in progress.",
     highlights: [
@@ -278,7 +278,7 @@ export const projects: ProjectItem[] = [
     ongoingStage: 2,
     ongoingStageLabel: "Plinth Beam & Soil Compaction",
     expectedHandover: "Q1 2027",
-    image: "/images/ongoing-rcc-site.jpg",
+    image: "/images/projects/ongoing-singapore-city-live.jpg",
     summary:
       "New turnkey duplex underway in Singapore City, Bhilai. Footings, plinth beams, anti-termite treatment, and murrum filling with compaction completed.",
     highlights: [

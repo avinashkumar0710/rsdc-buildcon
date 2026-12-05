@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Calculator, MessageCircle, ArrowRight, CheckCircle2, Info } from "lucide-react";
-import { constructionPackages } from "@/data/packages";
-import { getWhatsAppUrl } from "@/data/siteConfig";
+import { Calculator, MessageCircle, ArrowRight, CheckCircle2, Info, Printer } from "lucide-react";
+import { constructionPackages, packageSpecificationMatrix } from "@/data/packages";
+import { housePlans } from "@/data/housePlans";
+import { projects } from "@/data/projects";
+import { getWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import { useQuoteModal } from "./QuoteModalContext";
 
 interface ConstructionCostCalculatorProps {
@@ -27,6 +30,15 @@ function formatLakhs(amount: number): string {
   return `₹${(amount / 100000).toFixed(2)} Lakh`;
 }
 
+function estimateMonthlyEmi(totalCost: number, downPaymentPercent: number): number {
+  const principal = totalCost * (1 - downPaymentPercent / 100);
+  const monthlyRate = 8.5 / 100 / 12;
+  const numberOfPayments = 20 * 12;
+  const rateFactor = Math.pow(1 + monthlyRate, numberOfPayments);
+
+  return Math.round((principal * monthlyRate * rateFactor) / (rateFactor - 1));
+}
+
 export function ConstructionCostCalculator({
   mode = "full",
   initialPackage = "standard",
@@ -44,6 +56,10 @@ export function ConstructionCostCalculator({
   const [includeWaterTank, setIncludeWaterTank] = useState(true);
   const [includeSepticTank, setIncludeSepticTank] = useState(true);
   const [includeElevationUpgrade, setIncludeElevationUpgrade] = useState(false);
+  const [cornerPlot, setCornerPlot] = useState(false);
+  const [mainRoadAccess, setMainRoadAccess] = useState(false);
+  const [demolitionRequired, setDemolitionRequired] = useState(false);
+  const [downPaymentPct, setDownPaymentPct] = useState(20);
 
   const selectedPkg = useMemo(
     () => constructionPackages.find((p) => p.id === pkgId) || constructionPackages[1],
@@ -101,15 +117,77 @@ export function ConstructionCostCalculator({
 
   const floorLabel = floors === 1 ? "Ground Floor (G)" : `G+${floors - 1} (${floors} Floors)`;
 
+  const referencePlan = useMemo(() => {
+    const targetFloor = floors === 1 ? "G" : `G+${floors - 1}`;
+    const sameFloorPlans = housePlans.filter((plan) => plan.floors === targetFloor);
+    const candidates = sameFloorPlans.length > 0 ? sameFloorPlans : housePlans;
+
+    return candidates.reduce((closest, plan) =>
+      Math.abs(plan.builtUpSqft - calc.totalBuiltUp) <
+      Math.abs(closest.builtUpSqft - calc.totalBuiltUp)
+        ? plan
+        : closest
+    );
+  }, [calc.totalBuiltUp, floors]);
+
+  const referenceProject = useMemo(() => {
+    const completedProjects = projects.filter(
+      (project) =>
+        project.category === "completed-turnkey" &&
+        project.status === "Completed" &&
+        project.builtUpArea &&
+        project.duration
+    );
+    const matchingPackageProjects = completedProjects.filter((project) =>
+      project.packageTier?.toLowerCase().includes(pkgId)
+    );
+    const candidates =
+      matchingPackageProjects.length > 0 ? matchingPackageProjects : completedProjects;
+
+    if (candidates.length === 0) return undefined;
+
+    return candidates.reduce((closest, project) => {
+      const area = Number(project.builtUpArea?.replace(/[^\d]/g, "")) || 0;
+      const closestArea = Number(closest.builtUpArea?.replace(/[^\d]/g, "")) || 0;
+      return Math.abs(area - calc.totalBuiltUp) < Math.abs(closestArea - calc.totalBuiltUp)
+        ? project
+        : closest;
+    });
+  }, [calc.totalBuiltUp, pkgId]);
+
+  const emi = useMemo(
+    () => estimateMonthlyEmi(calc.grandTotal, downPaymentPct),
+    [calc.grandTotal, downPaymentPct]
+  );
+  const warrantySpecification = packageSpecificationMatrix.find(
+    (row) => row.category === "Warranty & Exclusions"
+  )?.[pkgId];
+  const homesDeliveredStat = siteConfig.stats.find((stat) => stat.label === "Turnkey Homes");
+
+  const siteConditions = [
+    cornerPlot ? "Corner plot" : "",
+    mainRoadAccess ? "Main road access" : "",
+    demolitionRequired ? "Demolition required" : "",
+  ].filter(Boolean);
+
   const whatsappSummary = [
-    `Hi RSDC Buildcon, I just used your Construction Cost Calculator:`,
+    `Hi RSDC Buildcon, I used your Construction Cost Calculator and would like a detailed BOQ:`,
     `• City: ${city}`,
     `• Plot Area: ${plotArea} sq.ft. (${coveragePct}% coverage)`,
     `• Floors: ${floorLabel}`,
     `• Total Built-up Area: ${calc.totalBuiltUp.toLocaleString("en-IN")} sq.ft.`,
     `• Package: ${selectedPkg.name} (₹${selectedPkg.ratePerSqft}/sqft)`,
+    ...(mode === "full"
+      ? [
+          `• Compound Wall: ${compoundWallRft} running ft (${formatINR(calc.compoundWallCost)})`,
+          `• Underground Sump: ${includeWaterTank ? "Included (~₹75,000)" : "Not selected"}`,
+          `• Septic Tank: ${includeSepticTank ? "Included (~₹65,000)" : "Not selected"}`,
+          `• Designer Facade: ${includeElevationUpgrade ? "Selected" : "Not selected"}`,
+          `• Site Conditions: ${siteConditions.length > 0 ? siteConditions.join(", ") : "None indicated"} (review at site visit)`,
+        ]
+      : []),
     `• Estimated Total: ${formatINR(calc.grandTotal)} (${formatLakhs(calc.grandTotal)})`,
-    `Please share a detailed BOQ & consultation slot.`,
+    `Please share the detailed BOQ and a consultation slot.`,
   ].join("\n");
 
   if (mode === "mini") {
@@ -402,6 +480,51 @@ export function ConstructionCostCalculator({
           </div>
         </div>
 
+        <details className="rounded-xl border border-line bg-canvas">
+          <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-brass-dark">
+            View Included Brands &amp; Specs
+          </summary>
+          <div className="border-t border-line p-4">
+            <p className="mb-3 text-xs text-ink-muted">
+              Package materials, warranty terms, and exclusions are confirmed in the signed Project Agreement and BOQ.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="min-w-[760px] w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-line text-ink-muted">
+                    <th className="w-40 py-2 pr-3 font-semibold">Specification</th>
+                    {constructionPackages.map((pkg) => (
+                      <th
+                        key={pkg.id}
+                        className={`px-3 py-2 font-semibold ${pkg.id === pkgId ? "text-brass-dark" : ""}`}
+                      >
+                        {pkg.name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {packageSpecificationMatrix.map((row) => (
+                    <tr key={row.category} className="align-top">
+                      <th className="py-3 pr-3 font-semibold text-ink">{row.category}</th>
+                      {constructionPackages.map((pkg) => (
+                        <td
+                          key={pkg.id}
+                          className={`px-3 py-3 leading-relaxed text-ink-secondary ${
+                            pkg.id === pkgId ? "bg-brass-soft/30" : ""
+                          }`}
+                        >
+                          {row[pkg.id]}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
         {/* Optional Site Add-ons */}
         <div className="space-y-4 pt-4 border-t border-line">
           <span className="block text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -468,6 +591,46 @@ export function ConstructionCostCalculator({
               </span>
             </label>
           </div>
+
+          <details className="rounded-xl border border-line bg-canvas">
+            <summary className="cursor-pointer px-4 py-3 text-xs font-semibold text-ink">
+              Advanced Plot Details (Optional)
+            </summary>
+            <div className="space-y-3 border-t border-line p-4">
+              <p className="text-xs text-ink-muted">
+                These conditions are sent with your estimate for review; they do not change the displayed total.
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <label className="flex items-center gap-2 text-xs text-ink-secondary">
+                  <input
+                    type="checkbox"
+                    checked={cornerPlot}
+                    onChange={(event) => setCornerPlot(event.target.checked)}
+                    className="accent-brass"
+                  />
+                  Corner plot
+                </label>
+                <label className="flex items-center gap-2 text-xs text-ink-secondary">
+                  <input
+                    type="checkbox"
+                    checked={mainRoadAccess}
+                    onChange={(event) => setMainRoadAccess(event.target.checked)}
+                    className="accent-brass"
+                  />
+                  Main road access
+                </label>
+                <label className="flex items-center gap-2 text-xs text-ink-secondary">
+                  <input
+                    type="checkbox"
+                    checked={demolitionRequired}
+                    onChange={(event) => setDemolitionRequired(event.target.checked)}
+                    className="accent-brass"
+                  />
+                  Demolition required
+                </label>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -483,6 +646,43 @@ export function ConstructionCostCalculator({
               <p className="text-xs text-white/65 mt-1 tabular-nums">
                 Approx. {formatLakhs(calc.grandTotal)} · {calc.totalBuiltUp.toLocaleString("en-IN")} sq.ft. ({floorLabel})
               </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Itemized add-ons", "Milestone-linked payments", "Signed BOQ confirms scope"].map((item) => (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-white/80"
+                  >
+                    <CheckCircle2 className="h-3 w-3 text-brass" />
+                    {item}
+                  </span>
+                ))}
+              </div>
+              {warrantySpecification && (
+                <p className="mt-3 text-[11px] leading-relaxed text-white/65">
+                  <strong className="text-white/85">Package warranty &amp; exclusions:</strong>{" "}
+                  {warrantySpecification}
+                </p>
+              )}
+              <details className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3">
+                <summary className="cursor-pointer text-xs font-semibold text-white/90">
+                  See an example room configuration
+                </summary>
+                <div className="mt-3 space-y-3 text-xs text-white/75">
+                  <p>
+                    Closest published layout: <strong className="text-white">{referencePlan.title}</strong>{" "}
+                    · {referencePlan.builtUpSqft.toLocaleString("en-IN")} sq.ft.
+                  </p>
+                  {referencePlan.rooms.map((roomGroup) => (
+                    <div key={roomGroup.floor}>
+                      <p className="font-semibold text-brass">{roomGroup.floor}</p>
+                      <p>{roomGroup.items.join(" · ")}</p>
+                    </div>
+                  ))}
+                  <p className="text-[11px] text-white/55">
+                    Reference only. Final rooms and dimensions depend on your plot, setbacks, and approved plan.
+                  </p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -528,6 +728,14 @@ export function ConstructionCostCalculator({
               Book Free Site Visit & Exact Quote
               <ArrowRight className="h-4 w-4" />
             </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white/85 hover:bg-white/10 transition-colors print:hidden"
+            >
+              <Printer className="h-4 w-4" />
+              Print / Save Estimate as PDF
+            </button>
           </div>
         </div>
 
@@ -554,7 +762,171 @@ export function ConstructionCostCalculator({
             </span>
           </p>
         </div>
+
+        <div className="rounded-2xl border border-line bg-surface p-6 space-y-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-brass-dark">
+              Affordability Estimate
+            </p>
+            <h3 className="mt-1 text-base font-bold text-ink">Planning a Home Loan?</h3>
+            <p className="mt-1 text-xs text-ink-muted">
+              Illustrative estimate at 8.5% annual interest over 20 years.
+            </p>
+          </div>
+          <div>
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <label htmlFor="calc-down-payment" className="font-medium text-ink-secondary">
+                Down payment
+              </label>
+              <span className="font-semibold tabular-nums text-ink">{downPaymentPct}%</span>
+            </div>
+            <input
+              id="calc-down-payment"
+              type="range"
+              min={10}
+              max={50}
+              step={5}
+              value={downPaymentPct}
+              onChange={(event) => setDownPaymentPct(Number(event.target.value))}
+              className="arch-range w-full"
+            />
+            <div className="mt-1 flex justify-between text-[11px] text-ink-muted tabular-nums">
+              <span>Down payment: {formatINR(Math.round(calc.grandTotal * downPaymentPct / 100))}</span>
+              <span>Loan: {formatINR(Math.round(calc.grandTotal * (1 - downPaymentPct / 100)))}</span>
+            </div>
+          </div>
+          <div className="rounded-xl bg-canvas p-4">
+            <p className="text-xs text-ink-muted">Estimated monthly EMI</p>
+            <p className="mt-1 font-display text-3xl font-bold text-ink tabular-nums">
+              {formatINR(emi)}<span className="ml-1 text-sm font-medium text-ink-muted">/ month</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              openQuoteModal({
+                service: "Turnkey Construction",
+                city,
+                plotSize: `${plotArea} sq.ft. (${floorLabel})`,
+                contextNote: `Home loan eligibility question. Estimate: ${formatINR(calc.grandTotal)}; down payment: ${downPaymentPct}%; illustrative EMI: ${formatINR(emi)}/month at 8.5% for 20 years.`,
+              })
+            }
+            className="w-full rounded-xl border border-line-strong px-4 py-2.5 text-xs font-semibold text-ink hover:bg-canvas transition-colors"
+          >
+            Ask About Home Loan Eligibility
+          </button>
+          <p className="text-[11px] leading-relaxed text-ink-muted">
+            Illustration only. Actual eligibility, interest rate, tenure, fees, and EMI are determined by the lender.
+          </p>
+        </div>
+
+        {referenceProject && (
+          <article className="overflow-hidden rounded-2xl border border-line bg-surface">
+            <div className="relative h-40 bg-charcoal">
+              <Image
+                src={referenceProject.actualPhoto || referenceProject.image}
+                alt={referenceProject.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="space-y-3 p-5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-brass-dark">
+                    Completed Project Reference
+                  </p>
+                  <h3 className="mt-1 text-sm font-bold text-ink">{referenceProject.location}</h3>
+                </div>
+                {homesDeliveredStat && (
+                  <span className="rounded-full bg-brass-soft px-2.5 py-1 text-[10px] font-semibold text-brass-dark">
+                    {homesDeliveredStat.value} {homesDeliveredStat.label}
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-ink-secondary">
+                {referenceProject.builtUpArea} · {referenceProject.floors} · Completed in {referenceProject.duration}
+              </p>
+              {referenceProject.clientQuote && (
+                <blockquote className="border-l-2 border-brass pl-3 text-xs leading-relaxed text-ink-secondary">
+                  “{referenceProject.clientQuote.text}”
+                  <cite className="mt-1 block not-italic text-[11px] font-semibold text-ink-muted">
+                    {referenceProject.clientQuote.author}
+                  </cite>
+                </blockquote>
+              )}
+              <p className="text-[11px] text-ink-muted">
+                Closest published example by package and built-up area; schedule and price vary by project.
+              </p>
+            </div>
+          </article>
+        )}
       </div>
+
+      <section className="calculator-print-quote" aria-hidden="true">
+        <header className="flex items-start justify-between gap-6 border-b-2 border-[#b88a44] pb-5">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#9e7334]">
+              {siteConfig.legalName}
+            </p>
+            <h1 className="mt-2 text-2xl font-bold text-[#181a1f]">Construction Estimate</h1>
+            <p className="mt-1 text-sm text-[#434954]">
+              {siteConfig.tagline} · {siteConfig.contact.phoneDisplay} · {siteConfig.contact.email}
+            </p>
+          </div>
+          <p className="text-sm font-semibold text-[#434954]">Indicative estimate</p>
+        </header>
+
+        <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+          <p><strong>Project city:</strong> {city}</p>
+          <p><strong>Floors:</strong> {floorLabel}</p>
+          <p><strong>Plot area:</strong> {plotArea.toLocaleString("en-IN")} sq.ft.</p>
+          <p><strong>Built-up area:</strong> {calc.totalBuiltUp.toLocaleString("en-IN")} sq.ft.</p>
+          <p><strong>Coverage per floor:</strong> {coveragePct}%</p>
+          <p><strong>Construction package:</strong> {selectedPkg.name} (₹{selectedPkg.ratePerSqft}/sq.ft.)</p>
+        </div>
+
+        <div className="mt-6 flex items-end justify-between border-y border-[#e6e1d8] py-4">
+          <div>
+            <p className="text-sm font-semibold text-[#434954]">Estimated project total</p>
+            <p className="mt-1 text-3xl font-bold text-[#181a1f]">{formatINR(calc.grandTotal)}</p>
+          </div>
+          <p className="text-sm text-[#434954]">Approx. {formatLakhs(calc.grandTotal)}</p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-8">
+          <div>
+            <h2 className="text-base font-bold text-[#181a1f]">Package specifications</h2>
+            <dl className="mt-3 space-y-3 text-xs leading-relaxed">
+              {packageSpecificationMatrix.map((row) => (
+                <div key={row.category}>
+                  <dt className="font-bold text-[#181a1f]">{row.category}</dt>
+                  <dd className="text-[#434954]">{row[pkgId]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-[#181a1f]">Indicative milestone schedule</h2>
+            <div className="mt-3 space-y-2 text-xs">
+              {calc.stages.map((stage) => (
+                <div key={stage.label} className="flex justify-between gap-3 border-b border-[#e6e1d8] pb-2">
+                  <span>{stage.label}</span>
+                  <span className="shrink-0 font-semibold">{stage.pct}% · {formatINR(stage.amount)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <footer className="mt-7 border-t border-[#e6e1d8] pt-4 text-xs leading-relaxed text-[#5c6370]">
+          This estimate is for budgeting only and is not an offer or fixed-price contract. Final scope, material
+          specifications, rates, exclusions, and schedule are subject to plot review, structural engineering, and
+          the signed Project Agreement and BOQ. This document is generated locally by your browser; no contact or
+          personal information is submitted.
+        </footer>
+      </section>
     </div>
   );
 }
