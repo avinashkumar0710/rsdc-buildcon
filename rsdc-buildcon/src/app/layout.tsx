@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { QuoteModalProvider } from "@/components/QuoteModalContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer, MobileActionBar, WhatsAppFloatingButton } from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileActionBar />
           <WhatsAppFloatingButton />
         </QuoteModalProvider>
+        <Analytics />
       </body>
     </html>
   );
